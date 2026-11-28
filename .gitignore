@@ -1,0 +1,8 @@
+data/
+*.pdf
+desktop.ini
+.vscode/
+Claude outputs/
+error_analysis.ipynb.ipynb
+_pycache_/
+.ipynb_checkpoints/
