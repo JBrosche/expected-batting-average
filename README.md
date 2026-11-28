@@ -40,7 +40,7 @@ Python 3.11
 pip install numpy pandas pyarrow matplotlib tqdm torch scikit-learn pybaseball jupyter
 ```
 
-All commands below are run from the repository root. Every script prints its train/dev (and test, with `--test`) log loss and accuracy to the console. Random seeds are fixed (split seed 12345 in `build_dataset.py`, `torch.manual_seed(0)` in `mlp.py`, `random_state=0` in `rand_forest.py`), so results are reproducable
+All commands below are run from the repository root. Every script prints its train/dev (and test, with `--test`) log loss and accuracy to the console. Random seeds are fixed (split seed 12345 in `build_dataset.py`, `torch.manual_seed(0)` in `mlp.py`, `random_state=0` in `rand_forest.py`), so results are reproducible
 
 ## Commands to reproduce all results
 
@@ -94,7 +94,7 @@ python src/mlp.py mlp4 -i 64 -r 3e-3 -b 1024
 python src/mlp.py mlp4 -i 128 -r 3e-3 -b 1024
 ```
 
-Table 4, dropout and weight decay:
+Table 4, dropout and weight decay (dopout 0 and weight decay 0 row is from Table 3):
 
 ```
 python src/mlp.py mlp4 -i 32 -r 3e-3 -b 1024 -p 0.1
@@ -138,7 +138,7 @@ python src/rand_forest.py -n 100 -f 1.0 -l 50
 
 (`sqrt`, `0.33`, `0.5`, and `1.0` give 6, 13, 21, and 42 of the 42 features)
 
-Table 6, maximum depth (`-d`) and number of trees (`-n`), with 21 features per split and minimum leaf size 20:
+Table 6, maximum depth (`-d`) and number of trees (`-n`), with 21 features per split and minimum leaf size 20 (no limit and 100 tree row is from Table 5):
 
 ```
 python src/rand_forest.py -n 100 -f 0.5 -l 20 -d 10
@@ -164,4 +164,4 @@ Requires the three `--save-preds` runs above (their outputs are already included
 jupyter nbconvert --to notebook --execute --inplace error_analysis.ipynb
 ```
 
-Or open run all cells in `error_analysis.ipynb`
+Or run all cells in `error_analysis.ipynb`
